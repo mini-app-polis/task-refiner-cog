@@ -1,3 +1,16 @@
+# [1.12.0](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.11.13...v1.12.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump miniapppolis-common-utils to 9.14.4 ([2baafa6](https://github.com/mini-app-polis/task-refiner-cog/commit/2baafa6b0a0ad75f4e42cd76e5d710c9931a53e2))
+* **deps:** bump the minor-and-patch group with 3 updates ([78a17d6](https://github.com/mini-app-polis/task-refiner-cog/commit/78a17d6c54b6ada15b08b4fd4b492279459f6424))
+
+
+### Features
+
+* **ci:** call the canonical pipeline's pipeline.yml as a thin caller, deploying the Lambda in the production environment ([1c66a2e](https://github.com/mini-app-polis/task-refiner-cog/commit/1c66a2eeb28a4d0030df45441c4788c84512ee92))
+
 ## [1.11.13](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.11.12...v1.11.13) (2026-11-23)
 
 
