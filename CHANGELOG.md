@@ -1,3 +1,17 @@
+## [1.12.1](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.12.0...v1.12.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump httpx from 0.28.1 to 0.29.0 in the minor-and-patch group ([d0bf217](https://github.com/mini-app-polis/task-refiner-cog/commit/d0bf21711452c9640a1801d015e0a729a425f5fb))
+* **deps:** bump miniapppolis-common-utils to 9.14.5 ([2c4aa00](https://github.com/mini-app-polis/task-refiner-cog/commit/2c4aa00d979e9288a606136931af65d3721c71d7))
+* **deps:** bump miniapppolis-common-utils to 9.15.0 ([f77666a](https://github.com/mini-app-polis/task-refiner-cog/commit/f77666a9fd0c257ff35b163360ce4165e29f8faf))
+* **deps:** bump miniapppolis-common-utils to 9.15.1 ([0c35f7b](https://github.com/mini-app-polis/task-refiner-cog/commit/0c35f7b346555b1579d1b2291dcc3030dff2aef8))
+* **deps:** bump miniapppolis-common-utils to 9.16.0 ([c182757](https://github.com/mini-app-polis/task-refiner-cog/commit/c182757360972e747db988e1412e24bcee3e4568))
+* **deps:** bump miniapppolis-common-utils to 9.16.1 ([e03a643](https://github.com/mini-app-polis/task-refiner-cog/commit/e03a6439f82453a29a3cb24f89e2addfa3189d4e))
+* **deps:** bump sentry-sdk from 2.75.0 to 3.0.1 in the majors group ([e08be02](https://github.com/mini-app-polis/task-refiner-cog/commit/e08be021a101fd8ae0660fa00375d6ff642b6493))
+* **deps:** patch vulnerable dependencies (filelock) ([5ae22ba](https://github.com/mini-app-polis/task-refiner-cog/commit/5ae22ba01ff0b31e5a0dfa24c6525844e8ac4d59))
+
 # [1.12.0](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.11.13...v1.12.0) (2026-12-02)
 
 
