@@ -145,3 +145,20 @@ def test_with_splitting_the_long_run_allows_for_a_larger_proposal() -> None:
     split = cli.estimate(10_000, "claude-sonnet-5-5", 10_000_000, split=True)
     assert split.low_usd == plain.low_usd
     assert split.high_usd > plain.high_usd
+
+
+@pytest.mark.parametrize(
+    ("name", "task_id"),
+    [
+        ("DTP-00012 · A new task", "DTP-00012"),
+        ("DTP-00012-01 · A child", "DTP-00012-01"),
+        ("MINI-1112 · An older task", "MINI-1112"),
+        ("VN-3-01 · A child of an older task", "VN-3-01"),
+        ("infra#4 · An issue", "infra#4"),
+        ("Not an id · A task", None),
+        ("A task with no id", None),
+    ],
+)
+def test_a_tasks_id_is_read_in_every_shape(name: str, task_id: str | None) -> None:
+    record = _task("1", name)
+    assert cli.as_refining_task(record).task_id == task_id

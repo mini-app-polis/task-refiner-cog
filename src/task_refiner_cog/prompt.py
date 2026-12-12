@@ -113,6 +113,14 @@ is settled: keep every field they filled in, their decisions, the executor \
 and any split, and fill in only what is missing or what the linter found. \
 Ask only about what is still undecided, never again about what the task or \
 the owner's comments already settle.
+- A task captured as raw text (its message says so: it came from a \
+Discord command or a voice note, and only the owner's words were filed) \
+is the exception to polishing. Its title is a draft: propose a new title \
+by the title rule above. Its body is the owner's intent: keep everything \
+it says. Fill its empty template fields from the code, where with \
+repository names from the registry, or ask about them.
+- The template's Source line says where the task came from. It is the \
+board manager's: never propose it or change it.
 - When a part cannot be settled from the task and the code (what the owner \
 wants, which of two approaches, whether something is still wanted), leave \
 that part out and ask a question instead. A wrong guess in done_when costs \
@@ -202,6 +210,20 @@ def system_prompt(
     )
 
 
+#: Sources that file the owner's words as typed or spoken, with no
+#: structuring: the task's title is only a draft.
+RAW_SOURCES: frozenset[str] = frozenset({"discord", "voicenote"})
+
+
+def source_of(notes: str) -> str | None:
+    """The template's ``Source:`` value, lower-cased, or None without one."""
+    for line in notes.splitlines():
+        label, sep, value = line.strip().partition(":")
+        if sep and label.strip().lower() == "source":
+            return value.strip().lower() or None
+    return None
+
+
 def task_message(task: RefiningTask) -> str:
     """The first user message: the task as it stands."""
     problems = "\n".join(f"- {p}" for p in task.problems) or "- (none)"
@@ -217,7 +239,8 @@ def task_message(task: RefiningTask) -> str:
         f"Name: {task.name}\n"
         f"Column: {task.section or '(unknown)'}\n"
         f"Tags: {tags}\n"
-        f"Executor: {who}\n\n"
+        f"Executor: {who}\n"
+        f"{_captured(task.notes)}\n"
         f"Body:\n{task.notes.strip() or '(empty)'}\n\n"
         f"What the board's linter found missing:\n{problems}\n"
     )
@@ -229,3 +252,14 @@ def task_message(task: RefiningTask) -> str:
             f"ask again what they settle:\n{answers}\n"
         )
     return message
+
+
+def _captured(notes: str) -> str:
+    """The line saying how the task was captured."""
+    source = source_of(notes)
+    if source in RAW_SOURCES:
+        return (
+            f"Captured: as raw text ({source}); the title is a draft to "
+            "rewrite and the body is the owner's intent.\n"
+        )
+    return ""

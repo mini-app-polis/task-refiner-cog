@@ -2,11 +2,17 @@ from __future__ import annotations
 
 from typing import get_args
 
+import pytest
 from _fakes import TASK
 from mini_app_polis.api.contract import REFINING_MAX_CHILDREN, RefiningExecutor
 
 from task_refiner_cog.agent import PROPOSE, TOOLS, Limits, request_body, tools
-from task_refiner_cog.prompt import EXECUTOR_MEANINGS, system_prompt, task_message
+from task_refiner_cog.prompt import (
+    EXECUTOR_MEANINGS,
+    source_of,
+    system_prompt,
+    task_message,
+)
 
 
 def test_the_board_list_says_what_a_done_mark_means() -> None:
@@ -155,3 +161,53 @@ def test_the_refiner_polishes_what_a_person_wrote_rather_than_rewriting_it() -> 
     text = system_prompt({}, [])
     assert "Polish, do not rewrite." in text
     assert "never again about what the task or" in text
+
+
+RAW_TASK = TASK.model_copy(
+    update={
+        "task_id": "UNK-00001",
+        "name": "UNK-00001 · the event page should show who is checked in already",
+        "notes": (
+            "Done when:\nWhere:\nConstraints:\nEffort:\nPR:\nBlocked by:\n"
+            "Executor: agent\nSource: discord\n"
+            "the event page should show who is checked in already"
+        ),
+    }
+)
+
+
+@pytest.mark.parametrize("source", ["discord", "voicenote"])
+def test_a_raw_captured_task_is_marked_so_its_title_is_rewritten(source: str) -> None:
+    notes = RAW_TASK.notes.replace("Source: discord", f"Source: {source}")
+    message = task_message(RAW_TASK.model_copy(update={"notes": notes}))
+    assert f"Captured: as raw text ({source})" in message
+    assert "the title is a draft to rewrite" in message
+
+
+@pytest.mark.parametrize("source", ["manual", "secret-rotation", None])
+def test_other_tasks_are_not_marked_as_raw(source: str | None) -> None:
+    notes = (
+        RAW_TASK.notes.replace("Source: discord", f"Source: {source}")
+        if source
+        else "Done when:\nWhere:\n"
+    )
+    assert "Captured:" not in task_message(RAW_TASK.model_copy(update={"notes": notes}))
+
+
+def test_a_raw_captured_title_is_the_exception_to_polishing() -> None:
+    text = system_prompt({}, [])
+    assert "is the exception to polishing. Its title is a draft" in text
+    assert "propose a new title by the title rule above" in text
+    assert "with repository names from the registry" in text
+
+
+def test_the_source_line_is_never_proposed() -> None:
+    assert "It is the board manager's: never propose it or change it." in (
+        system_prompt({}, [])
+    )
+
+
+def test_source_of_reads_the_template_line() -> None:
+    assert source_of("Where: infra\nSource:  Discord \n") == "discord"
+    assert source_of("Where: infra\n") is None
+    assert source_of("Source:\n") is None
