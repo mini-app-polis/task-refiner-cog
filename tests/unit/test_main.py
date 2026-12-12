@@ -152,7 +152,7 @@ def test_with_splitting_the_long_run_allows_for_a_larger_proposal() -> None:
     [
         ("DTP-00012 · A new task", "DTP-00012"),
         ("DTP-00012-01 · A child", "DTP-00012-01"),
-        ("MINI-1112 · An older task", "MINI-1112"),
+        ("ROT-41 · An older task", "ROT-41"),
         ("VN-3-01 · A child of an older task", "VN-3-01"),
         ("infra#4 · An issue", "infra#4"),
         ("Not an id · A task", None),
