@@ -1,3 +1,16 @@
+# [1.13.0](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.12.3...v1.13.0) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump miniapppolis-common-utils to 9.17.4 ([a380e9b](https://github.com/mini-app-polis/task-refiner-cog/commit/a380e9b83034436c9004dc34537a62270c069d5c))
+* **deps:** bump miniapppolis-common-utils to 9.17.5 ([ab34a55](https://github.com/mini-app-polis/task-refiner-cog/commit/ab34a5581432b2efcaec059c3b410f8b20f2eeb7))
+
+
+### Features
+
+* accept category task ids and rewrite the draft title of a task captured as raw text ([e6a8a10](https://github.com/mini-app-polis/task-refiner-cog/commit/e6a8a10d353e927e1a4e675604e3f6144672fdd5))
+
 ## [1.12.3](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.12.2...v1.12.3) (2026-12-10)
 
 
