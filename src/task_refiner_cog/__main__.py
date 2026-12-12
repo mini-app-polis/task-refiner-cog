@@ -32,6 +32,7 @@ from dataclasses import dataclass
 
 from mini_app_polis import logger as logger_mod
 from mini_app_polis.api.contract import RefiningTask
+from mini_app_polis.api.contract.task_ids import is_task_id
 from mini_app_polis.asana import AsanaClient, AsanaTaskRecord
 
 from . import pricing
@@ -101,12 +102,18 @@ def estimate(
     return Estimate(first, run(*SHORT, PROPOSE_OUTPUT), run(*LONG, long_propose))
 
 
+def _task_id(name: str) -> str | None:
+    """The id a task's name starts with, of any shape, or None."""
+    head, sep, _ = name.partition(" · ")
+    return head.strip() if sep and is_task_id(head.strip()) else None
+
+
 def as_refining_task(task: AsanaTaskRecord) -> RefiningTask:
     """The task as a refiner is given it, from its record on the board."""
     content = f"{task.name}\n{task.notes}"
     return RefiningTask(
         task_gid=task.gid,
-        task_id=task.name.split(" · ", 1)[0] if " · " in task.name else None,
+        task_id=_task_id(task.name),
         name=task.name,
         notes=task.notes,
         tags=list(task.tag_names),

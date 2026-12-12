@@ -199,3 +199,38 @@ def test_the_owners_answers_reach_the_model() -> None:
     answered = TASK.model_copy(update={"comments": ["It is for me only."]})
     assert "It is for me only." in task_message(answered)
     assert "comments since" not in task_message(TASK)
+
+
+def test_a_raw_captured_task_is_proposed_a_new_title_and_a_registry_where() -> None:
+    from task_refiner_cog.proposal import build
+
+    raw = TASK.model_copy(
+        update={
+            "task_id": "UNK-00001",
+            "name": "UNK-00001 · the software site needs a dark mode",
+            "notes": "Done when:\nWhere:\nExecutor: agent\nSource: discord\n"
+            "the software site needs a dark mode",
+        }
+    )
+    proposed = {
+        "title": "Add a dark mode to the software site",
+        "where": "website-astro-software",
+        "effort": "S",
+    }
+    script = Script(tool_use("propose", proposed))
+    result = refine(
+        raw,
+        registry=REGISTRY,
+        board=[],
+        repos=FakeRepos(),  # type: ignore[arg-type]
+        spent_this_month=lambda: 0.0,
+        limits=Limits(),
+        http=script.client(),
+    )
+
+    (body,) = script.bodies
+    assert "Captured: as raw text (discord)" in body["messages"][0]["content"]
+    assert "Its title is a draft" in body["system"][0]["text"]
+    proposal = build(raw, result.proposal, model="m", cost_usd=result.cost_usd)
+    assert proposal.title != raw.name.split(" · ", 1)[1]
+    assert proposal.where in REGISTRY
