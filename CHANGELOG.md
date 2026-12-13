@@ -1,3 +1,10 @@
+## [1.13.1](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.13.0...v1.13.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** bump sentry-sdk ([64f398b](https://github.com/mini-app-polis/task-refiner-cog/commit/64f398be06c30c25bad6ca364baf65865d0f052e))
+
 # [1.13.0](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.12.3...v1.13.0) (2026-12-12)
 
 
