@@ -1,3 +1,17 @@
+# [1.14.0](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.13.3...v1.14.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **ci:** run the release check without the coverage floor ([690189f](https://github.com/mini-app-polis/task-refiner-cog/commit/690189fb4778450dc8bb0496790aa0745cb29d80))
+* **deps:** bump miniapppolis-common-utils to 9.25.0 ([b92acd9](https://github.com/mini-app-polis/task-refiner-cog/commit/b92acd9eb8c38561a080f4c77e0052090acd6da9))
+* **deps:** bump miniapppolis-common-utils to 9.25.1 ([279b52d](https://github.com/mini-app-polis/task-refiner-cog/commit/279b52da262f8c935de0fcf5f12c4aad8e99191e))
+
+
+### Features
+
+* **ci:** deploy to the development function and smoke-check it in a release check ([73637ff](https://github.com/mini-app-polis/task-refiner-cog/commit/73637ffa081f2344c2a4e0d97c478926e9d75295))
+
 ## [1.13.3](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.13.2...v1.13.3) (2026-12-16)
 
 
