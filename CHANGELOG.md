@@ -1,3 +1,10 @@
+## [1.14.3](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.14.2...v1.14.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** bump the minor-and-patch group with 2 updates ([046f15f](https://github.com/mini-app-polis/task-refiner-cog/commit/046f15f89c7d532786a3b38c211a69939a63a6de))
+
 ## [1.14.2](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.14.1...v1.14.2) (2026-12-19)
 
 
