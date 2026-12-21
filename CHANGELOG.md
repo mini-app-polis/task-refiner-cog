@@ -1,3 +1,9 @@
+## [1.14.7](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.14.6...v1.14.7) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** bump miniapppolis-common-utils to 9.31.1 ([4419316](https://github.com/mini-app-polis/task-refiner-cog/commit/4419316c19a08ea84bd7d363116d160a524821c0))
+
 ## [1.14.6](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.14.5...v1.14.6) (2026-12-21)
 
 ### Bug Fixes
