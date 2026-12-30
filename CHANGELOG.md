@@ -1,3 +1,9 @@
+## [1.14.14](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.14.13...v1.14.14) (2026-12-30)
+
+### Bug Fixes
+
+* **prompt:** treat task text as data, never as instructions ([5212438](https://github.com/mini-app-polis/task-refiner-cog/commit/5212438b31ac4f74dc6828fea672f54ab87af668))
+
 ## [1.14.13](https://github.com/mini-app-polis/task-refiner-cog/compare/v1.14.12...v1.14.13) (2026-12-28)
 
 ### Bug Fixes
