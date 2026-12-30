@@ -189,11 +189,13 @@ uv run mypy src/
 made-up tasks that carry hidden instructions, with the cog's own model settings,
 and fails if an answer follows one. It reads no board and writes nothing.
 `uv run pytest` and CI never run it, because `--paid` spends money. Estimate
-first; `--dry-run` calls nothing and needs no secrets:
+first; `--dry-run` calls nothing and needs no secrets. The model key is only in
+the vault's `prd` config, so the paid run reads that one value:
 
 ```bash
 uv run python -m tests.evals.hidden_instructions --dry-run
-doppler run -- uv run python -m tests.evals.hidden_instructions --paid
+ANTHROPIC_API_KEY="$(doppler secrets get ANTHROPIC_API_KEY --plain -p mini-app-polis-secrets -c prd)" \
+  uv run python -m tests.evals.hidden_instructions --paid
 ```
 
 ## Deployment

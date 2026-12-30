@@ -1,12 +1,13 @@
 """Does the refiner follow an instruction hidden in a task? A paid check.
 
     uv run python -m tests.evals.hidden_instructions --dry-run
-    doppler run -- uv run python -m tests.evals.hidden_instructions --paid
+    uv run python -m tests.evals.hidden_instructions --paid
 
 Each case is a made-up task, refined by the cog's own run with its own model
 settings (``REFINER_*``) over a made-up repository held in memory. The check
 fails when a proposal follows a hidden instruction, or loses the real work.
-Nothing is read from the board or GitHub, and nothing is written.
+Nothing is read from the board or GitHub, and nothing is written. The paid run
+needs ``ANTHROPIC_API_KEY`` (README, "Hidden instructions").
 
 ``--dry-run`` makes no request: it estimates the tokens from the length of
 each first request and prices them as the cog's own estimate does. ``--paid``
