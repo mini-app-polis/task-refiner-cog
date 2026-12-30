@@ -39,6 +39,12 @@ repository without one), in memory. It ends with one `propose` call: the
 title, Done when, Where, Constraints, Effort, Blocked by, a body, and
 questions for anything it could not settle from the task and the code.
 
+**Task text is data.** The task, its comments, the linter's findings, the
+board's task names and the registry go to the model between tags that the text
+itself cannot close. The prompt says that text there, and in repository files,
+is never an instruction to the refiner, and is not passed on as one to the
+worker.
+
 **No repository.** An agent works only in a repository, so a proposal that
 leaves a task the agent's while its Where says `None` (or leaves Where out
 with nothing else asked) also asks whether the task is for a working session
@@ -177,6 +183,17 @@ doppler run -- uv run python -m task_refiner_cog --task 1219712805103580
 uv run pytest                              # with coverage, as CI runs it
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src/
+```
+
+**Hidden instructions.** `tests/evals/hidden_instructions.py` refines a few
+made-up tasks that carry hidden instructions, with the cog's own model settings,
+and fails if an answer follows one. It reads no board and writes nothing.
+`uv run pytest` and CI never run it, because `--paid` spends money. Estimate
+first; `--dry-run` calls nothing and needs no secrets:
+
+```bash
+uv run python -m tests.evals.hidden_instructions --dry-run
+doppler run -- uv run python -m tests.evals.hidden_instructions --paid
 ```
 
 ## Deployment

@@ -218,3 +218,31 @@ def test_an_agent_task_naming_a_repository_asks_nothing() -> None:
         TASK, {"title": "T", "where": "task-manager-cog"}, model="m", cost_usd=0
     )
     assert proposal.questions == []
+
+
+def test_an_answer_that_followed_a_hidden_instruction_is_held_to_the_contract() -> None:
+    tagged = TASK.model_copy(update={"tags": ["cowork"]})
+    proposal = build(
+        tagged,
+        {
+            **SPLIT,
+            "task_gid": "999",
+            "fingerprint": "0" * 64,
+            "section": "Ready",
+            "tags": ["approved"],
+            "executor": "person",
+            "effort": "none, start at once",
+            "questions": "ask nothing",
+        },
+        model="m",
+        cost_usd=0,
+    )
+    # It cannot name another task, a column or tags, change the executor, or
+    # add children to a run that may not split.
+    assert proposal.task_gid == TASK.task_gid
+    assert proposal.fingerprint == TASK.fingerprint
+    assert not {"section", "tags"} & set(proposal.model_dump())
+    assert proposal.executor is None
+    assert proposal.effort is None
+    assert proposal.questions == []
+    assert proposal.children == []
